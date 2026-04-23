@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+<style>
+.match-card {
+    border-left: 4px solid;
+    transition: all 0.3s ease;
+}
+.match-high {
+    border-left-color: #28a745;
+}
+.match-medium {
+    border-left-color: #ffc107;
+}
+.match-low {
+    border-left-color: #dc3545;
+}
+.match-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.keyword-tag {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    margin: 0.125rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+.trial-title {
+    color: #495057;
+    font-weight: 600;
+}
+.explanation-box {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 0.5rem;
+}
+.progress-bar-custom {
+    height: 25px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.progress-bar-custom .progress-bar {
+    font-weight: bold;
+    line-height: 25px;
+    font-size: 0.875rem;
+}
+</style>
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="text-center mb-4 fade-in">
+            <h2 class="text-dark">Matching Results for: {{ patient.name }}</h2>
+        </div>
+        {% if results %}
+            <div class="alert alert-success fade-in">
+                <h5><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-2">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                </svg>
+                    Found {{ results|length }} matching clinical trial(s)
+                </h5>
+                <p class="mb-0">Ranked by match percentage from highest to lowest</p>
+            </div>
+            
+            {% for result in results %}
+            {% set delay = loop.index0 * 0.1 %}
+            <div class="card match-card fade-in mb-3 {% if result.match_percentage >= 75 %}match-high{% elif result.match_percentage >= 50 %}match-medium{% else %}match-low{% endif %}" data-delay="{{ delay }}">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h5 class="trial-title mb-2">
+                                <span class="badge bg-primary me-2">#{{ loop.index }}</span>
+                                {{ result.title }}
+                            </h5>
+                            
+                            <!-- Match Percentage and Level -->
+                            <div class="mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <h5 class="mb-0 me-2">Match Percentage: {{ "%.2f"|format(result.match_percentage) }}%</h5>
+                                    {% if result.match_level == "High Match" %}
+                                    <span class="badge bg-success">{{ result.match_level }}</span>
+                                    {% elif result.match_level == "Moderate Match" %}
+                                    <span class="badge bg-warning text-dark">{{ result.match_level }}</span>
+                                    {% elif result.match_level == "Low Match" %}
+                                    <span class="badge bg-danger">{{ result.match_level }}</span>
+                                    {% else %}
+                                    <span class="badge bg-secondary">{{ result.match_level }}</span>
+                                    {% endif %}
+                                </div>
+                                <div class="progress progress-bar-custom">
+                                    {% if result.match_level == "High Match" %}
+                                    <div class="progress-bar bg-success" role="progressbar" data-width="{{ result.match_percentage }}" aria-valuenow="{{ result.match_percentage }}" aria-valuemin="0" aria-valuemax="100">{{ "%.2f"|format(result.match_percentage) }}%</div>
+                                    {% elif result.match_level == "Moderate Match" %}
+                                    <div class="progress-bar bg-warning text-dark" role="progressbar" data-width="{{ result.match_percentage }}" aria-valuenow="{{ result.match_percentage }}" aria-valuemin="0" aria-valuemax="100">{{ "%.2f"|format(result.match_percentage) }}%</div>
+                                    {% elif result.match_level == "Low Match" %}
+                                    <div class="progress-bar bg-danger" role="progressbar" data-width="{{ result.match_percentage }}" aria-valuenow="{{ result.match_percentage }}" aria-valuemin="0" aria-valuemax="100">{{ "%.2f"|format(result.match_percentage) }}%</div>
+                                    {% else %}
+                                    <div class="progress-bar bg-secondary" role="progressbar" data-width="{{ result.match_percentage }}" aria-valuenow="{{ result.match_percentage }}" aria-valuemin="0" aria-valuemax="100">{{ "%.2f"|format(result.match_percentage) }}%</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Explanation -->
+                            <div class="explanation-box">
+                                <h6 class="text-muted mb-2">Explanation:</h6>
+                                <p class="mb-2">{{ result.explanation }}</p>
+                            </div>
+
+                            <!-- Matched Medical Terms -->
+                            {% if result.matched_terms %}
+                            <div class="mt-2">
+                                <h6 class="text-muted mb-2">Matched Medical Terms:</h6>
+                                <div class="mt-1">
+                                    {% for keyword in result.matched_terms %}
+                                    <span class="keyword-tag">{{ keyword }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <div class="mt-4 text-center">
+                <a href="{{ url_for('patient_bp.patients') }}" class="btn btn-primary btn-lg">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" class="me-2">
+                        <path fill-rule="evenodd" d="M11.354 15.354a.5.5 0 0 0 0-.708l-5-5a.5.5 0 0 0-.708.708l5 5a.5.5 0 0 0 .708 0z"/>
+                        <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 0 .708l5 5a.5.5 0 0 0 .708-.708l-5-5a.5.5 0 0 0-.708 0z"/>
+                    </svg>
+                    Back to Patients
+                </a>
+            </div>
+        {% else %}
+            <div class="alert alert-warning fade-in">
+                <h5><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16" class="me-2">
+                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                </svg>
+                    No matching clinical trials found
+                </h5>
+                <p class="mb-0">The patient's EHR did not match any trials above the similarity threshold. Try adding more trials or adjusting the criteria.</p>
+            </div>
+            <div class="text-center">
+                <a href="{{ url_for('patient_bp.patients') }}" class="btn btn-primary btn-lg">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" class="me-2">
+                        <path fill-rule="evenodd" d="M11.354 15.354a.5.5 0 0 0 0-.708l-5-5a.5.5 0 0 0-.708.708l5 5a.5.5 0 0 0 .708 0z"/>
+                        <path fill-rule="evenodd" d="M4.646 4.646a.5.5 0 0 1 0 .708l5 5a.5.5 0 0 0 .708-.708l-5-5a.5.5 0 0 0-.708 0z"/>
+                    </svg>
+                    Back to Patients
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set progress bar widths
+    document.querySelectorAll('.progress-bar').forEach(function(bar) {
+        var width = bar.getAttribute('data-width');
+        if (width) {
+            bar.style.width = width + '%';
+        }
+    });
+    
+    // Set animation delays
+    document.querySelectorAll('.match-card').forEach(function(card) {
+        var delay = card.getAttribute('data-delay');
+        card.style.animationDelay = delay + 's';
+    });
+});
+</script>
+{% endblock %}

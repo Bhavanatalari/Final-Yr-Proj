@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="card-title mb-0">Add New Clinical Trial</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Trial Title</label>
+                        <input type="text" class="form-control" id="title" name="title" placeholder="Enter clinical trial title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="eligibility_criteria" class="form-label">Eligibility Criteria</label>
+                        <textarea class="form-control" id="eligibility_criteria" name="eligibility_criteria" rows="6" placeholder="Describe the eligibility criteria for this trial" required></textarea>
+                        <div class="form-text">Provide detailed eligibility criteria that will be used for AI matching with patient EHR data.</div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Add Trial</button>
+                    <a href="{{ url_for('trial.view_trials') }}" class="btn btn-secondary ms-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

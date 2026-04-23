@@ -1,0 +1,51 @@
+DEMO PATIENT FOR HIGH MATCH TESTING
+
+Patient Name: John Smith
+Age: 55
+Gender: Male
+
+MEDICAL HISTORY:
+Type 2 Diabetes Mellitus - diagnosed 8 years ago
+Current HbA1c: 8.7%
+Current medications: Metformin 1000mg twice daily, Semaglutide (Ozempic) 1mg weekly
+BMI: 32.5 kg/m²
+Blood Pressure: 128/78 mmHg
+eGFR: 85 mL/min
+
+COMPLICATIONS:
+Diabetic Peripheral Neuropathy - tingling in feet, confirmed by nerve conduction study
+Diabetic Retinopathy - mild non-proliferative, detected on annual eye exam
+
+LAB VALUES:
+Fasting Glucose: 165 mg/dL
+Postprandial Glucose: 220 mg/dL
+Total Cholesterol: 185 mg/dL
+LDL: 110 mg/dL
+HDL: 45 mg/dL
+Triglycerides: 150 mg/dL
+
+SYMPTOMS:
+Occasional numbness in feet
+Mild blurred vision (stable)
+Fatigue after meals
+Increased thirst
+
+TREATMENT HISTORY:
+On metformin for 7 years
+Started GLP-1 agonist (semaglutide) 2 years ago for better glycemic control and weight management
+No history of insulin therapy
+No hospitalizations for diabetes complications
+
+LIFESTYLE:
+Sedentary office job
+Walks 3 times per week for 30 minutes
+Follows diabetic diet moderately
+Non-smoker, occasional alcohol
+
+RECENT VISIT NOTES:
+Patient is compliant with medications
+Blood glucose monitoring shows average readings of 150-200 mg/dL
+Weight stable over past 6 months
+Blood pressure well controlled
+No evidence of kidney disease progression
+Patient motivated for participation in clinical research
